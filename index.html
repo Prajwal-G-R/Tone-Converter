@@ -1,456 +1,257 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ToneForge AI - Transform Your Text</title>
+    <title>ToneForge AI | Premium Text Transformation</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #6366f1;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, sans-serif;
             min-height: 100vh;
-            color: #0f172a;
-        }
-
-        /* Navbar */
-        nav {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #e2e8f0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #0f172a;
+        /* Hero */
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
         }
 
-        .logo svg {
-            width: 24px;
-            height: 24px;
-            color: #4f46e5;
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
         }
+
+        p { color: var(--text-muted); font-size: 1.1rem; }
 
         /* Main Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 1.5rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-        }
-
-        .hero .gradient-text {
-            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: #64748b;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        /* Main Card */
         .card {
-            background: white;
-            border-radius: 2rem;
-            padding: 3rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 800px;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
         }
 
         .label {
             display: block;
             margin-bottom: 0.75rem;
-            font-weight: 500;
-            color: #475569;
-            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        .text-input {
+        textarea {
             width: 100%;
-            padding: 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 0.75rem;
-            font-size: 1rem;
-            font-family: inherit;
-            resize: vertical;
-            min-height: 100px;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .text-input:focus {
-            outline: none;
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-        }
-
-        .input-group {
+            height: 140px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            color: white;
+            font-size: 1.1rem;
+            resize: none;
             margin-bottom: 2rem;
+            outline: none;
+            transition: border 0.3s;
         }
 
-        /* Tone Selection */
+        textarea:focus { border-color: var(--accent); }
+
+        /* Emotion Grid */
         .tone-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 2.5rem;
         }
 
-        .tone-button {
-            padding: 1rem;
-            border: 2px solid #e2e8f0;
+        .tone-btn {
+            background: #334155;
+            border: 1px solid transparent;
+            padding: 12px;
             border-radius: 0.75rem;
-            background: white;
+            color: var(--text-main);
             cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            color: #475569;
-        }
-
-        .tone-button:hover {
-            border-color: #cbd5e1;
-            background: #f8fafc;
-        }
-
-        .tone-button.active {
-            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-            border-color: #4f46e5;
-            color: white;
-            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
-        }
-
-        /* Button */
-        .submit-btn {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-            color: white;
-            border: none;
-            border-radius: 0.75rem;
-            font-size: 1.05rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .submit-btn:hover {
-            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* Output Section */
-        .output-section {
-            margin-top: 3rem;
-            padding-top: 3rem;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .output-box {
-            background: #f8fafc;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            color: #1e293b;
-            line-height: 1.6;
-            min-height: 80px;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-        }
-
-        .copy-btn {
-            padding: 0.75rem 1.5rem;
-            background: white;
-            border: 2px solid #e2e8f0;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            margin-top: 1rem;
-            font-weight: 500;
-            color: #475569;
-            transition: all 0.3s ease;
-        }
-
-        .copy-btn:hover {
-            border-color: #cbd5e1;
-            background: #f8fafc;
-        }
-
-        .copy-btn.copied {
-            background: #10b981;
-            color: white;
-            border-color: #10b981;
-        }
-
-        /* Loading State */
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Error Message */
-        .error-message {
-            color: #dc2626;
-            margin-top: 1rem;
-            padding: 1rem;
-            background: #fee2e2;
-            border-radius: 0.5rem;
-            display: none;
-        }
-
-        .error-message.show {
-            display: block;
-        }
-
-        /* Success Message */
-        .success-message {
-            color: #059669;
-            margin-top: 1rem;
-            padding: 1rem;
-            background: #d1fae5;
-            border-radius: 0.5rem;
-            display: none;
-        }
-
-        .success-message.show {
-            display: block;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
             font-size: 0.9rem;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
+        .tone-btn span { font-size: 1.5rem; }
 
-            .card {
-                padding: 1.5rem;
-            }
+        .tone-btn:hover { background: #475569; }
 
-            .tone-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .tone-btn.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--accent);
+            color: white;
         }
+
+        /* Action Button */
+        .btn-primary {
+            width: 100%;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-primary:hover { background: #4f46e5; transform: translateY(-2px); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Output Area */
+        .output-section {
+            margin-top: 2.5rem;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .output-box {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px dashed var(--accent);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .copy-trigger {
+            margin-top: 10px;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: underline;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <div class="logo">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
-                </svg>
-                ToneForge AI
-            </div>
-            <a href="https://github.com/Prajwal-G-R/Tone-Converter" target="_blank" style="color: #64748b; text-decoration: none; font-weight: 500;">GitHub</a>
+
+    <header>
+        <h1>ToneForge AI</h1>
+        <p>Elevate your text with realistic emotion shifts.</p>
+    </header>
+
+    <div class="card">
+        <label class="label">Input Text</label>
+        <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+
+        <label class="label">Choose Emotion</label>
+        <div class="tone-grid">
+            <button class="tone-btn active" data-tone="realistic-villain"><span>😈</span>Villain</button>
+            <button class="tone-btn" data-tone="realistic-friendly"><span>😊</span>Friendly</button>
+            <button class="tone-btn" data-tone="realistic-angry"><span>😠</span>Angry</button>
+            <button class="tone-btn" data-tone="realistic-genz"><span>✨</span>Gen-Z</button>
+            <button class="tone-btn" data-tone="realistic-professional"><span>💼</span>Formal</button>
+            <button class="tone-btn" data-tone="realistic-sarcastic"><span>🙄</span>Sarcastic</button>
+            <button class="tone-btn" data-tone="realistic-dramatic"><span>🎭</span>Dramatic</button>
+            <button class="tone-btn" data-tone="realistic-depressed"><span>😔</span>Sad</button>
         </div>
-    </nav>
 
-    <div class="container">
-        <div class="hero">
-            <h1>Transform Your Text with <span class="gradient-text">AI Magic</span></h1>
-            <p>Change the tone of your text instantly. From casual to professional, sarcastic to formal, and everything in between.</p>
-        </div>
+        <button id="transformBtn" class="btn-primary">Transform Text</button>
 
-        <div class="card">
-            <div class="input-group">
-                <label class="label">Enter Your Text</label>
-                <textarea id="textInput" class="text-input" placeholder="Type something you want to transform..."></textarea>
-            </div>
-
-            <div class="input-group">
-                <label class="label">Select Tone</label>
-                <div class="tone-grid">
-                    <button class="tone-button" data-tone="professional">Professional</button>
-                    <button class="tone-button" data-tone="casual">Casual</button>
-                    <button class="tone-button" data-tone="sarcastic">Sarcastic</button>
-                    <button class="tone-button" data-tone="formal">Formal</button>
-                    <button class="tone-button" data-tone="humorous">Humorous</button>
-                    <button class="tone-button" data-tone="romantic">Romantic</button>
-                </div>
-            </div>
-
-            <button class="submit-btn" id="transformBtn">Transform Text</button>
-            
-            <div class="error-message" id="errorMessage"></div>
-            <div class="success-message" id="successMessage"></div>
-
-            <div class="output-section" id="outputSection" style="display: none;">
-                <label class="label">Transformed Text</label>
-                <div class="output-box" id="outputBox"></div>
-                <button class="copy-btn" id="copyBtn">Copy to Clipboard</button>
-            </div>
+        <div id="outputSection" class="output-section">
+            <label class="label">Result</label>
+            <div class="output-box" id="outputText"></div>
+            <p id="copyBtn" class="copy-trigger">Click to copy result</p>
         </div>
     </div>
 
-    <footer>
-        <p>Made with  by Prajwal | Powered by Groq AI</p>
-    </footer>
-
     <script>
-        let selectedTone = 'professional';
-        let currentOutput = '';
+        let selectedTone = 'realistic-villain';
+        let isLoading = false;
 
-        // Tone button selection
-        document.querySelectorAll('.tone-button').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.tone-button').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                selectedTone = this.dataset.tone;
+        const toneButtons = document.querySelectorAll('.tone-btn');
+        const transformBtn = document.getElementById('transformBtn');
+        const outputSection = document.getElementById('outputSection');
+        const outputText = document.getElementById('outputText');
+
+        toneButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                toneButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedTone = btn.dataset.tone;
             });
         });
 
-        // Set default tone
-        document.querySelector('[data-tone="professional"]').classList.add('active');
+        transformBtn.addEventListener('click', async () => {
+            const text = document.getElementById('inputText').value.trim();
+            if (!text) return;
 
-        // Transform button
-        document.getElementById('transformBtn').addEventListener('click', async () => {
-            const text = document.getElementById('textInput').value.trim();
-            
-            if (!text) {
-                showError('Please enter some text to transform');
-                return;
-            }
-
-            const btn = document.getElementById('transformBtn');
-            const originalText = btn.textContent;
-            btn.disabled = true;
-            btn.innerHTML = '<span class="loading"></span> Transforming...';
+            isLoading = true;
+            transformBtn.disabled = true;
+            transformBtn.innerHTML = '<div class="loader"></div> Processing...';
+            outputSection.style.display = 'none';
 
             try {
                 const response = await fetch('/api/transform', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        text: text,
-                        tone: selectedTone
-                    })
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, tone: selectedTone })
                 });
-
                 const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.error || 'Failed to transform text');
-                }
-
-                currentOutput = data.choices[0].message.content;
-                document.getElementById('outputBox').textContent = currentOutput;
-                document.getElementById('outputSection').style.display = 'block';
-                clearError();
-                showSuccess('Text transformed successfully!');
-
-            } catch (error) {
-                showError('Error: ' + error.message);
-                document.getElementById('outputSection').style.display = 'none';
+                outputText.innerText = data.choices[0].message.content.trim();
+                outputSection.style.display = 'block';
+            } catch (err) {
+                alert("Transformation failed. Check Vercel logs.");
             } finally {
-                btn.disabled = false;
-                btn.textContent = originalText;
+                isLoading = false;
+                transformBtn.disabled = false;
+                transformBtn.innerHTML = 'Transform Text';
             }
         });
 
-        // Copy button
         document.getElementById('copyBtn').addEventListener('click', () => {
-            navigator.clipboard.writeText(currentOutput).then(() => {
-                const btn = document.getElementById('copyBtn');
-                btn.classList.add('copied');
-                btn.textContent = ' Copied!';
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.textContent = 'Copy to Clipboard';
-                }, 2000);
-            });
-        });
-
-        // Error and success messages
-        function showError(message) {
-            const errorDiv = document.getElementById('errorMessage');
-            errorDiv.textContent = message;
-            errorDiv.classList.add('show');
-        }
-
-        function clearError() {
-            const errorDiv = document.getElementById('errorMessage');
-            errorDiv.classList.remove('show');
-        }
-
-        function showSuccess(message) {
-            const successDiv = document.getElementById('successMessage');
-            successDiv.textContent = message;
-            successDiv.classList.add('show');
-            setTimeout(() => {
-                successDiv.classList.remove('show');
-            }, 3000);
-        }
-
-        // Enter key to transform
-        document.getElementById('textInput').addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.key === 'Enter') {
-                document.getElementById('transformBtn').click();
-            }
+            navigator.clipboard.writeText(outputText.innerText);
+            alert("Copied to clipboard!");
         });
     </script>
 </body>
