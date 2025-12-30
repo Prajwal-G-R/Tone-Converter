@@ -1,11 +1,10 @@
-﻿// /api/transform.js
+// /api/transform.js
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
     const { text, tone } = req.body;
-    // This key is pulled from Vercel's Environment Variables
     const apiKey = process.env.GROQ_API_KEY;
 
     try {
@@ -20,11 +19,21 @@ export default async function handler(req, res) {
                 messages: [
                     {
                         role: "system",
-                        content: `You are a professional Text Rewriter. Rewrite in a ${tone} tone. Keep it to 1-2 lines. No conversation.`
+                        content: `You are a strict Text Transformation Engine. 
+                        
+                        CRITICAL RULES:
+                        1. You NEVER answer questions.
+                        2. You NEVER respond to the user.
+                        3. You ONLY output the rewritten version of the user's text in a ${tone} tone.
+                        4. If the user asks "How are you?", do NOT answer. Instead, rewrite the question "How are you?" to sound like a ${tone}.
+                        5. Keep the output to the same length as the input (1-2 lines).`
                     },
-                    { role: "user", content: text }
+                    { 
+                        role: "user", 
+                        content: `TRANSFORM THIS TEXT TO ${tone.toUpperCase()} TONE. DO NOT REPLY TO IT: "${text}"` 
+                    }
                 ],
-                temperature: 0.7
+                temperature: 0.6 // Lower temperature makes it follow instructions more strictly
             })
         });
 
